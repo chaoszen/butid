@@ -4,7 +4,7 @@
 - Name: **butid**, always lowercase in the wordmark.
 - Wordmark: but in Ink, id in Brand; a subtle 16-unit gap adjustment in the 814-unit SVG; b, t and d share a slanted ascender cut. Reuse the canonical SVG on neutral surfaces.
 - Headline: Many AI models, but one ID.
-- Product description: One API. Endless possibilities.
+- Product description: A unified API for the world's leading AI models.
 - Use the brand red sparingly; never use gradients, glows or decorative AI imagery.
 
 ## Color
