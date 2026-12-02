@@ -21,7 +21,7 @@
 Brand red is the current Butid repository color, pending exact Flamehold VI confirmation. Use Ink for small body text; do not rely on color alone to communicate status. Verify contrast for new components.
 
 ## Typography and layout
-- System sans-serif; monospace only for technical labels and code.
+- Geist for interface and editorial typography; Geist Mono for technical labels and code, with system fallbacks.
 - Headline weight 650, tight tracking (-0.045em); wordmark uses custom SVG paths.
 - Body 16–21px; metadata 13px.
 - Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64px.
@@ -66,7 +66,7 @@ Use native disabled attributes for controls; aria-disabled links require prevent
 
 ## Page composition 2.0
 - Use explicit vertical rhythm rather than vertically centering the whole page. Desktop hero and login start 72–132px below the shared header; mobile starts at 64px.
-- Display typography 36–64px desktop, 28–46px mobile; page headings 32px; body 16px; labels 14px; metadata 13px. Retain system fonts for now to avoid external font requests and unverified font assets.
+- Display typography 36–64px desktop, 28–46px mobile; page headings 32px; body 16px; labels 14px; metadata 13px. Load Geist and Geist Mono through Google Fonts with display=swap and system fallbacks. Prefer self-hosted WOFF2 assets before production release.
 - Hero copy spans the grid; architecture spans the inner ten columns, capped at 880px, on a flat white technical surface. Keep the canonical logo and existing model names; no extra headings or unsupported feature claims.
 - Shared header minimum 88px desktop, 72px mobile; footer minimum 76px. Login retains its 360px form and clear control outlines.
 - No new navigation destinations or functional claims until implemented. Browser visual QA remains a release requirement.
