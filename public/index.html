@@ -42,7 +42,8 @@
     }
     h1 {
       margin: 0;
-      font-size: clamp(42px, 7.5vw, 96px);
+      font-size: min(84px, 6.5vw);
+      white-space: nowrap;
       font-weight: 650;
       line-height: 1.04;
       letter-spacing: -.055em;
@@ -53,6 +54,7 @@
       line-height: 1.6;
       color: #626262;
     }
+    .diagram { display: block; width: min(100%, 460px); height: auto; margin-top: 48px; }
     footer {
       display: flex;
       justify-content: space-between;
@@ -66,7 +68,9 @@
       .page { width: calc(100% - 48px); }
       header { padding: 28px 0; }
       main { padding: 48px 0 72px; }
+      h1 { font-size: 6.5vw; }
       p { margin-top: 22px; }
+      .diagram { margin-top: 32px; }
     }
   </style>
 </head>
@@ -74,8 +78,28 @@
   <div class="page">
     <header><a class="brand" href="/" aria-label="Butid home">butid</a></header>
     <main>
-      <h1>Many Models,<br>But One ID.</h1>
+      <h1>Many Models, But One ID.</h1>
       <p>A unified API for AI models.</p>
+      <svg class="diagram" viewBox="0 0 460 230" role="img" aria-labelledby="diagram-title">
+        <title id="diagram-title">Multiple models connected through Butid to one API</title>
+        <g fill="none" stroke="#a3a3a3" stroke-width="1.5">
+          <path d="M100 35H138Q164 35 164 61V91Q164 115 190 115M100 115H190M100 195H138Q164 195 164 169V139Q164 115 190 115M280 115H352"/>
+        </g>
+        <g fill="#fff" stroke="#d4d4d4">
+          <rect x="1" y="11" width="99" height="48" rx="6"/>
+          <rect x="1" y="91" width="99" height="48" rx="6"/>
+          <rect x="1" y="171" width="99" height="48" rx="6"/>
+          <rect x="352" y="91" width="107" height="48" rx="6"/>
+        </g>
+        <rect x="190" y="79" width="90" height="72" rx="8" fill="#171717"/>
+        <g font-family="system-ui,sans-serif" text-anchor="middle" dominant-baseline="middle" fill="#525252" font-size="13">
+          <text x="50" y="35">Model A</text>
+          <text x="50" y="115">Model B</text>
+          <text x="50" y="195">Model C</text>
+          <text x="405" y="115">One API</text>
+          <text x="235" y="115" fill="#fff" font-weight="700" font-size="23">butid</text>
+        </g>
+      </svg>
     </main>
     <footer><span>© Butid</span><span>Coming soon.</span></footer>
   </div>
