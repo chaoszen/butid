@@ -55,5 +55,9 @@ a:active { color: var(--brand); }
   .diagram-wordmark { font-size: 30px; }
 }
 
-.login { font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); background: none; border: 0; padding: 8px 0; cursor: not-allowed; }
+.login { display: inline-flex; align-items: center; justify-content: center; font: inherit; font-size: 13px; font-weight: 500; line-height: 20px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 7px 14px; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
+.login:not(:disabled):hover { background: var(--surface); border-color: var(--wire); }
+.login:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; }
+.login:disabled { color: var(--muted); cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .login { transition: none; } }
 .site-footer a { font-weight: 500; }
