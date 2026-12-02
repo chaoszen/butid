@@ -73,13 +73,11 @@ a.login:hover { color: var(--ink); background: var(--surface); border-color: var
 .auth-main { flex: 1; display: grid; place-items: center; padding: 64px 0; }
 .auth-panel { width: min(100%, 360px); }
 .auth-panel h1 { font-size: 36px; letter-spacing: -.045em; white-space: normal; }
-.auth-intro { color: var(--muted); font-size: 15px; margin: 12px 0 32px; }
-.auth-fields { display: grid; gap: 8px; }
+.auth-fields { display: grid; gap: 8px; margin-top: 32px; }
 .auth-fields label { font-size: 13px; font-weight: 500; }
 .auth-fields input { width: 100%; min-height: 46px; padding: 12px; font: inherit; font-size: 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); margin-bottom: 12px; }
 .auth-fields input:disabled { opacity: 1; cursor: not-allowed; }
 .auth-fields input::placeholder { color: var(--muted); }
 .auth-submit { min-height: 46px; border: 0; border-radius: var(--radius-sm); background: var(--brand); color: white; font: inherit; font-weight: 600; }
 .auth-submit:disabled { opacity: .7; cursor: not-allowed; }
-.auth-notice { font-size: 13px; color: var(--muted); text-align: center; margin: 16px 0 0; }
 @media (max-width: 600px) { .auth-main { padding: 48px 0; } }
