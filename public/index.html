@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>butid — Many Models, But One ID.</title>
   <meta name="description" content="A unified API for AI models. Coming soon.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#faf9f6">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext x='32' y='48' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='56' fill='%23171717'%3Eb%3C/text%3E%3C/svg%3E">
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: #fff;
+      background: #faf9f6;
       color: #171717;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -24,7 +24,7 @@
       display: flex;
       flex-direction: column;
     }
-    header { padding: 40px 0; }
+    header { padding: 32px 0; border-bottom: 1px solid #e4e2dc; }
     .brand {
       color: inherit;
       font-size: 30px;
@@ -37,29 +37,32 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      align-items: flex-start;
-      padding: 64px 0 100px;
+      align-items: center;
+      text-align: center;
+      padding: 76px 0 80px;
     }
     h1 {
       margin: 0;
-      font-size: min(84px, 6.5vw);
+      font-size: min(76px, 6.2vw);
       white-space: nowrap;
-      font-weight: 650;
+      font-weight: 600;
       line-height: 1.04;
       letter-spacing: -.055em;
     }
+    h1 span { color: #345b4c; }
     p {
-      margin: 28px 0 0;
+      margin: 22px 0 0;
       font-size: clamp(17px, 2vw, 21px);
       line-height: 1.6;
       color: #626262;
     }
-    .diagram { display: block; width: min(100%, 460px); height: auto; margin-top: 48px; }
+    .diagram { display: block; width: min(100%, 580px); height: auto; margin-top: 64px; }
     footer {
       display: flex;
       justify-content: space-between;
       gap: 16px;
-      padding: 28px 0;
+      padding: 24px 0;
+      border-top: 1px solid #e4e2dc;
       font-size: 13px;
       color: #626262;
     }
@@ -68,7 +71,7 @@
       .page { width: calc(100% - 48px); }
       header { padding: 28px 0; }
       main { padding: 48px 0 72px; }
-      h1 { font-size: 6.5vw; }
+      h1 { font-size: 6.2vw; }
       p { margin-top: 22px; }
       .diagram { margin-top: 32px; }
     }
@@ -78,26 +81,28 @@
   <div class="page">
     <header><a class="brand" href="/" aria-label="Butid home">butid</a></header>
     <main>
-      <h1>Many Models, But One ID.</h1>
+      <h1>Many Models, But One <span>ID.</span></h1>
       <p>A unified API for AI models.</p>
-      <svg class="diagram" viewBox="0 0 460 230" role="img" aria-labelledby="diagram-title">
+      <svg class="diagram" viewBox="0 0 580 244" role="img" aria-labelledby="diagram-title">
         <title id="diagram-title">Multiple models connected through Butid to one API</title>
-        <g fill="none" stroke="#a3a3a3" stroke-width="1.5">
-          <path d="M100 35H138Q164 35 164 61V91Q164 115 190 115M100 115H190M100 195H138Q164 195 164 169V139Q164 115 190 115M280 115H352"/>
+        <g fill="none" stroke="#b5b9b2" stroke-width="1.25">
+          <path d="M116 48H170Q190 48 190 68V102Q190 122 210 122H242M116 122H242M116 196H170Q190 196 190 176V142Q190 122 210 122M338 122H464"/>
+          <circle cx="290" cy="122" r="62" stroke="#dedfd9" stroke-dasharray="2 5"/>
         </g>
-        <g fill="#fff" stroke="#d4d4d4">
-          <rect x="1" y="11" width="99" height="48" rx="6"/>
-          <rect x="1" y="91" width="99" height="48" rx="6"/>
-          <rect x="1" y="171" width="99" height="48" rx="6"/>
-          <rect x="352" y="91" width="107" height="48" rx="6"/>
+        <g fill="#faf9f6" stroke="#d6d8d1">
+          <rect x="4" y="25" width="112" height="46" rx="7"/>
+          <rect x="4" y="99" width="112" height="46" rx="7"/>
+          <rect x="4" y="173" width="112" height="46" rx="7"/>
+          <rect x="464" y="99" width="112" height="46" rx="7"/>
         </g>
-        <rect x="190" y="79" width="90" height="72" rx="8" fill="#171717"/>
-        <g font-family="system-ui,sans-serif" text-anchor="middle" dominant-baseline="middle" fill="#525252" font-size="13">
-          <text x="50" y="35">Model A</text>
-          <text x="50" y="115">Model B</text>
-          <text x="50" y="195">Model C</text>
-          <text x="405" y="115">One API</text>
-          <text x="235" y="115" fill="#fff" font-weight="700" font-size="23">butid</text>
+        <rect x="242" y="74" width="96" height="96" rx="18" fill="#263f35"/>
+        <g fill="#345b4c"><circle cx="190" cy="122" r="3"/><circle cx="400" cy="122" r="3"/></g>
+        <g font-family="system-ui,sans-serif" text-anchor="middle" dominant-baseline="middle" fill="#525650" font-size="13">
+          <text x="60" y="48">Model A</text>
+          <text x="60" y="122">Model B</text>
+          <text x="60" y="196">Model C</text>
+          <text x="520" y="122">One API</text>
+          <text x="290" y="122" fill="#fff" font-weight="700" font-size="25" letter-spacing="-1">butid</text>
         </g>
       </svg>
     </main>
