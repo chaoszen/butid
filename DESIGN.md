@@ -1,4 +1,4 @@
-# Butid Visual Identity 1.0
+# Butid Visual Identity 1.1
 
 ## Brand
 - Name: **butid**, always lowercase in the wordmark.
@@ -25,7 +25,7 @@ Brand red is the current Butid repository color, pending exact Flamehold VI conf
 - Headline weight 650, tight tracking (-0.055em); wordmark uses custom SVG paths.
 - Body 16–21px; metadata 13px.
 - Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64px.
-- Maximum content width 1120px; desktop gutters 48px, mobile 20px.
+- Maximum content width 1120px; desktop gutters 48px, mobile 20px at widths up to 720px.
 - Corners: 8px for small surfaces, 16px for larger identity blocks.
 - Use 1px separators and flat surfaces. No decorative shadows.
 - Landing headline stays on one line on desktop; mobile uses two lines with a larger readable type size.
@@ -37,10 +37,16 @@ Neutral model nodes, thin connecting lines, one white Butid hub with a slightly 
 Shared tokens live in public/styles.css. Reuse these tokens for future console and documentation interfaces; functional component states and accessibility tests must be defined as those products are built.
 
 ## Links
-Text links use Ink with a subtle 1px neutral underline, offset .24em. Hover and active states use Brand red; keyboard focus uses a visible 2px Brand outline. Keep wordmark links undecorated. Use short color transitions (150ms), disabled for reduced-motion preferences. Disabled login is not a link until authentication is available.
+Text links use Ink with a subtle 1px neutral underline, offset .24em. Hover and active states use Brand red; keyboard focus uses a visible 2px Brand outline. Keep wordmark links undecorated. Use short color transitions (150ms), disabled for reduced-motion preferences. The home login link navigates to /login/. Authentication controls remain disabled until a backend exists.
 
 ## Secondary buttons
-Use transparent backgrounds, 1px Line borders, 8px corner radius, 13px medium-weight text, and 7px by 14px padding. Hover uses Surface and Wire border; disabled buttons retain muted text without hover feedback. Reserve solid Brand fills for primary actions.
+Use transparent backgrounds, 1px Line borders, 8px corner radius, 13px medium-weight text, and 8px by 16px padding and a minimum height of 44px. Hover uses Surface and Wire border; disabled buttons retain muted text without hover feedback. Reserve solid Brand fills for primary actions.
 
 ## Favicon and metadata
 Use the custom b glyph on a red rounded square. Keep page title, canonical URL and social metadata aligned with the landing copy.
+
+## Authentication and accessibility
+- Use shared page header/footer and button classes. Login panel is 360px maximum, without a decorative card or extra copy.
+- Labels remain visible; inputs and primary actions are at least 48px tall. Use Control Line (#858585) for enabled input boundaries, Line for disabled inputs. Hub Line (#CCCCCC) is decorative.
+- Keyboard focus uses a 2px brand outline; respect reduced motion. Keep login controls disabled and omit credential names until secure authentication is implemented.
+- Use semantic HTML and scope landing typography to the hero. Verify responsive layouts and keyboard navigation in browsers before release.
