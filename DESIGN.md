@@ -38,3 +38,6 @@ Shared tokens live in public/styles.css. Reuse these tokens for future console a
 
 ## Links
 Text links use Ink with a subtle 1px neutral underline, offset .24em. Hover and active states use Brand red; keyboard focus uses a visible 2px Brand outline. Keep wordmark links undecorated. Use short color transitions (150ms), disabled for reduced-motion preferences. Disabled login is not a link until authentication is available.
+
+## Secondary buttons
+Use transparent backgrounds, 1px Line borders, 8px corner radius, 13px medium-weight text, and 7px by 14px padding. Hover uses Surface and Wire border; disabled buttons retain muted text without hover feedback. Reserve solid Brand fills for primary actions.
