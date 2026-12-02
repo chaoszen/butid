@@ -1,4 +1,4 @@
-# Butid Visual Identity 1.2
+# Butid Design System 2.0
 
 ## Brand
 - Name: **butid**, always lowercase in the wordmark.
@@ -22,16 +22,16 @@ Brand red is the current Butid repository color, pending exact Flamehold VI conf
 
 ## Typography and layout
 - System sans-serif; monospace only for technical labels and code.
-- Headline weight 650, tight tracking (-0.055em); wordmark uses custom SVG paths.
+- Headline weight 650, tight tracking (-0.045em); wordmark uses custom SVG paths.
 - Body 16–21px; metadata 13px.
 - Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64px.
-- Maximum content width 1120px; desktop gutters 48px, mobile 20px at widths up to 720px.
+- Maximum content width 1200px; fluid gutters 20–48px. Desktop 12-column grid with 24px gaps; mobile 4-column grid with 12px gaps.
 - Corners: 8px for small surfaces, 16px for larger identity blocks.
 - Use 1px separators and flat surfaces. No decorative shadows.
 - Landing headline stays on one line on desktop; mobile uses two lines with a larger readable type size.
 
 ## Diagram language
-Neutral model nodes, thin connecting lines, one white Butid hub with a slightly stronger neutral border and the original two-tone logo, one output. Use ChatGPT, Claude and Gemini as illustrative model-family labels; these do not establish live integration availability. No animation required.
+Neutral model nodes with clear outlines, subtle technical dot grid, neutral input wires and brand-red output wire, one white Butid hub with a slightly stronger neutral border and the original two-tone logo, one output. Use ChatGPT, Claude and Gemini as illustrative model-family labels; these do not establish live integration availability. No animation required.
 
 ## Implementation
 Shared tokens live in public/styles.css. Reuse these tokens for future console and documentation interfaces; functional component states and accessibility tests must be defined as those products are built.
@@ -63,3 +63,10 @@ Visual restraint must not reduce usability. Decorative separators use Line (#E0E
 | Disabled | #EEEEEE surface, #CCCCCC border | Same disabled palette | 65% opacity |
 
 Use native disabled attributes for controls; aria-disabled links require prevention of navigation by the implementing feature. Keep labels visible and never use placeholder text as the only label. Shared .control height is 52px, primary button 50px, secondary button minimum 44px, radius 8px. Avoid layout shifts on focus. Respect reduced motion. Login preview is a temporary exception to disabled field appearance, not to behavior.
+
+## Page composition 2.0
+- Use explicit vertical rhythm rather than vertically centering the whole page. Desktop hero and login start 72–132px below the shared header; mobile starts at 64px.
+- Display typography 36–64px desktop, 28–46px mobile; page headings 32px; body 16px; labels 14px; metadata 13px. Retain system fonts for now to avoid external font requests and unverified font assets.
+- Hero copy spans the grid; architecture spans the inner ten columns, capped at 880px, on a flat white technical surface. Keep the canonical logo and existing model names; no extra headings or unsupported feature claims.
+- Shared header minimum 88px desktop, 72px mobile; footer minimum 76px. Login retains its 360px form and clear control outlines.
+- No new navigation destinations or functional claims until implemented. Browser visual QA remains a release requirement.
