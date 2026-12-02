@@ -31,7 +31,7 @@ Brand red is the current Butid repository color, pending exact Flamehold VI conf
 - Landing headline stays on one line on desktop; mobile uses two lines with a larger readable type size.
 
 ## Diagram language
-Neutral model nodes, thin connecting lines, one white Butid hub with a slightly stronger neutral border and the original two-tone logo, one output. Use generic model labels until integrations are confirmed. No animation required.
+Neutral model nodes, thin connecting lines, one white Butid hub with a slightly stronger neutral border and the original two-tone logo, one output. Use ChatGPT, Claude and Gemini as illustrative model-family labels; these do not establish live integration availability. No animation required.
 
 ## Implementation
 Shared tokens live in public/styles.css. Reuse these tokens for future console and documentation interfaces; functional component states and accessibility tests must be defined as those products are built.
