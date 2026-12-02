@@ -56,7 +56,6 @@ a:hover { color: var(--brand); text-decoration-color: currentColor; }
 .intro { margin: var(--space-4) 0 0; color: var(--muted); font-size: clamp(16px, 2vw, 21px); line-height: 1.6; }
 .architecture { width: min(100%, 720px); margin: var(--space-12) 0 0; }
 .diagram { display: block; width: 100%; height: auto; }
-.diagram-label { font-family: var(--mono); font-size: 10px; letter-spacing: 1.5px; fill: var(--muted); }
 .diagram-wire { stroke: var(--wire); stroke-width: 1.25; }
 .diagram-node { fill: var(--surface); stroke: var(--line); }
 .diagram-hub { fill: var(--surface); stroke: var(--hub-line); stroke-width: 1.25; }
@@ -85,7 +84,6 @@ textarea.control { resize: vertical; }
   .hero h1 { font-size: clamp(28px, 8.5vw, 46px); font-size: clamp(28px, 8.5cqi, 46px); white-space: normal; }
   .headline-tail { display: block; }
   .architecture { margin-top: var(--space-8); }
-  .diagram-label { font-size: 19px; }
   .diagram-text { font-size: 23px; }
   .site-footer { gap: var(--space-2); }
 }
