@@ -48,3 +48,7 @@ a:focus-visible { outline: 2px solid var(--brand); outline-offset: 5px; }
   .diagram-text { font-size: 16px; }
   .diagram-wordmark { font-size: 30px; }
 }
+
+.login { font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); background: none; border: 0; padding: 8px 0; cursor: not-allowed; }
+.site-footer a { color: var(--ink); font-weight: 500; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
