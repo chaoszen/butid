@@ -13,10 +13,10 @@
 | Brand | #D63B2B | Identity, emphasis, primary actions |
 | Ink | #171717 | Headings, primary text |
 | Muted | #626262 | Secondary text |
-| Canvas | #FAF9F6 | Page background |
+| Canvas | #F5F5F5 | Page background |
 | Surface | #FFFFFF | Nodes and functional surfaces |
-| Line | #E4E2DC | Decorative separators |
-| Wire | #B9B5B2 | Diagram connections |
+| Line | #E0E0E0 | Decorative separators |
+| Wire | #B8B8B8 | Diagram connections |
 
 Brand red is the current Butid repository color, pending exact Flamehold VI confirmation. Use Ink for small body text; do not rely on color alone to communicate status. Verify contrast for new components.
 
