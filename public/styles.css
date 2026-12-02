@@ -24,7 +24,7 @@ body { margin: 0; background: var(--canvas); color: var(--ink); font-family: var
 .wordmark span, h1 span { color: var(--brand); }
 .meta, .site-footer { font-size: 13px; color: var(--muted); }
 .hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 72px 0; container-type: inline-size; }
-h1 { margin: 0; font-size: min(76px, 7.1cqi); font-weight: 650; line-height: 1.08; letter-spacing: -.055em; white-space: nowrap; }
+h1 { margin: 0; font-size: min(76px, 6.5cqi); font-weight: 650; line-height: 1.08; letter-spacing: -.055em; white-space: nowrap; }
 .intro { margin: var(--space-4) 0 0; color: var(--muted); font-size: clamp(16px, 2vw, 21px); line-height: 1.6; }
 .architecture { width: min(100%, 720px); margin: var(--space-12) 0 0; }
 .diagram { display: block; width: 100%; height: auto; overflow: visible; }
