@@ -61,3 +61,6 @@ a:active { color: var(--brand); }
 .login:disabled { color: var(--muted); cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .login { transition: none; } }
 .site-footer a { font-weight: 500; }
+
+/* Reuse the canonical brand asset in reverse on the red hub. */
+.diagram-logo { filter: brightness(0) invert(1); }
