@@ -40,13 +40,13 @@ Shared tokens live in public/styles.css. Reuse these tokens for future console a
 Text links use Ink with a subtle 1px neutral underline, offset .24em. Hover and active states use Brand red; keyboard focus uses a visible 2px Brand outline. Keep wordmark links undecorated. Use short color transitions (150ms), disabled for reduced-motion preferences. The home login link navigates to /login/. Authentication controls remain disabled until a backend exists.
 
 ## Secondary buttons
-Use transparent backgrounds, 1px Line borders, 8px corner radius, 13px medium-weight text, and 8px by 16px padding and a minimum height of 44px. Hover uses Surface and Wire border; disabled buttons retain muted text without hover feedback. Reserve solid Brand fills for primary actions.
+Use transparent backgrounds, 1px Line borders, 8px corner radius, 14px medium-weight text, and 10px by 18px padding and a minimum height of 44px. Hover uses Surface and Wire border; disabled buttons retain muted text without hover feedback. Reserve solid Brand fills for primary actions.
 
 ## Favicon and metadata
 Use the custom b glyph on a red rounded square. Keep page title, canonical URL and social metadata aligned with the landing copy.
 
 ## Authentication and accessibility
 - Use shared page header/footer and button classes. Login panel is 360px maximum, without a decorative card or extra copy.
-- Labels remain visible; inputs and primary actions are at least 48px tall. Use Control Line (#858585) for enabled input boundaries, Line for disabled inputs. Hub Line (#CCCCCC) is decorative.
+- Labels remain visible; inputs are at least 52px tall and primary actions 50px tall. Use Control Line (#858585) for input boundaries, including the disabled login preview; disabled controls retain their non-interactive semantics. Hub Line (#CCCCCC) is decorative.
 - Keyboard focus uses a 2px brand outline; respect reduced motion. Keep login controls disabled and omit credential names until secure authentication is implemented.
 - Use semantic HTML and scope landing typography to the hero. Verify responsive layouts and keyboard navigation in browsers before release.
