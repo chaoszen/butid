@@ -15,20 +15,25 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div class="page">
+  <div class="page page-home">
     <header class="site-header">
       <a class="wordmark" href="/" aria-label="Butid home"><img src="/logo.svg" alt="butid" width="80" height="27"></a>
       <a class="button button-secondary" href="/login/">Log in</a>
     </header>
     <main class="hero">
+      <div class="hero-copy">
       <h1>Many AI models, <span class="headline-tail"><span class="brand-emphasis">but</span> one <span class="brand-emphasis">ID.</span></span></h1>
       <p class="intro">A unified API for the world's leading AI models.</p>
+      </div>
       <figure class="architecture">
-        <svg class="diagram" viewBox="0 22 720 220" role="img" aria-labelledby="diagram-title">
+        <svg class="diagram" viewBox="0 0 720 264" role="img" aria-labelledby="diagram-title">
           <title id="diagram-title">Multiple AI models connected through Butid to one API</title>
+          <defs><pattern id="diagram-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#d8d5d1"/></pattern></defs>
+          <rect width="720" height="264" fill="url(#diagram-grid)"/>
           <g class="diagram-wire" fill="none">
-            <path d="M156 65H224Q250 65 250 91V106Q250 132 276 132H304M156 132H304M156 199H224Q250 199 250 173V158Q250 132 276 132M416 132H564"/>
+            <path d="M156 65H224Q250 65 250 91V106Q250 132 276 132H304M156 132H304M156 199H224Q250 199 250 173V158Q250 132 276 132"/>
           </g>
+          <path class="diagram-output" d="M416 132H564" fill="none"/>
           <g class="diagram-node">
             <rect x="20" y="42" width="136" height="46" rx="8"/>
             <rect x="20" y="109" width="136" height="46" rx="8"/>
