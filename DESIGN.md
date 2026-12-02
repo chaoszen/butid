@@ -13,7 +13,7 @@
 | Brand | #D63B2B | Identity, emphasis, primary actions |
 | Ink | #171717 | Headings, primary text |
 | Muted | #626262 | Secondary text |
-| Canvas | #F5F5F5 | Page background |
+| Canvas | #F6F5F3 | Page background |
 | Surface | #FFFFFF | Nodes and functional surfaces |
 | Line | #E0E0E0 | Decorative separators |
 | Wire | #B8B8B8 | Diagram connections |
