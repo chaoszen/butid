@@ -13,18 +13,20 @@
   <div class="page">
     <header class="site-header">
       <a class="wordmark" href="/" aria-label="Butid home"><img src="/logo.svg" alt="butid" width="80" height="27"></a>
-      <a class="login" href="/">Back to home</a>
+      <a class="button button-secondary" href="/">Back to home</a>
     </header>
     <main class="auth-main">
       <section class="auth-panel" aria-labelledby="auth-title">
         <h1 id="auth-title">Log in</h1>
-        <div class="auth-fields">
+        <form class="auth-fields" method="post" autocomplete="off">
+          <fieldset disabled aria-label="Login currently unavailable">
           <label for="email">Email</label>
-          <input id="email" type="email" placeholder="you@example.com" autocomplete="email" disabled>
+          <input id="email" type="email" placeholder="you@example.com" autocomplete="username" disabled>
           <label for="password">Password</label>
           <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" disabled>
-          <button class="auth-submit" type="button" disabled>Log in</button>
-        </div>
+          <button class="button button-primary" type="button" disabled>Log in</button>
+          </fieldset>
+        </form>
       </section>
     </main>
     <footer class="site-footer"><span>© 2026 butid.com</span><span>A <a href="https://flamehold.com">Flamehold</a> product.</span></footer>
