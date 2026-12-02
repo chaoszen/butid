@@ -21,8 +21,9 @@ body { margin: 0; background: var(--canvas); color: var(--ink); font-family: var
 .site-header, .site-footer { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); }
 .site-header { padding: var(--space-8) 0; border-bottom: 1px solid var(--line); }
 .wordmark { color: var(--ink); font-size: 34px; font-weight: 750; letter-spacing: -.065em; line-height: 1; text-decoration: none; }
-.wordmark span, h1 span { color: var(--brand); }
-.meta, .site-footer { font-size: 13px; color: var(--muted); }
+h1 span:not(.headline-tail) { color: var(--brand); }
+.headline-tail { white-space: nowrap; }
+.site-footer { font-size: 13px; color: var(--muted); }
 .hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 72px 0; container-type: inline-size; }
 h1 { margin: 0; font-size: min(76px, 6.5cqi); font-weight: 650; line-height: 1.08; letter-spacing: -.055em; white-space: nowrap; }
 .intro { margin: var(--space-4) 0 0; color: var(--muted); font-size: clamp(16px, 2vw, 21px); line-height: 1.6; }
@@ -31,14 +32,10 @@ h1 { margin: 0; font-size: min(76px, 6.5cqi); font-weight: 650; line-height: 1.0
 .diagram-label { font-family: var(--mono); font-size: 10px; letter-spacing: 1.5px; fill: var(--muted); }
 .diagram-wire { stroke: var(--wire); stroke-width: 1.25; }
 .diagram-node { fill: var(--surface); stroke: var(--line); stroke-width: 1; }
-.diagram-hub { fill: var(--surface); stroke: var(--line); stroke-width: 1.25; }
+.diagram-hub { fill: var(--surface); stroke: #d4d0c9; stroke-width: 1.25; }
 .diagram-accent { fill: var(--brand); }
 .diagram-text { fill: var(--ink); font-family: var(--font); font-size: 14px; }
-.diagram-wordmark { fill: var(--surface); font-size: 30px; font-weight: 750; letter-spacing: -1.8px; }
-figcaption { color: var(--muted); font-size: 13px; margin-top: var(--space-2); }
 .site-footer { border-top: 1px solid var(--line); padding: var(--space-6) 0; }
-.launch { display: inline-flex; align-items: center; gap: var(--space-2); }
-.launch i { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); }
 /* Shared link treatment: quiet by default, brand accent on interaction. */
 a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--wire); text-decoration-thickness: 1px; text-underline-offset: .24em; transition: color 150ms ease, text-decoration-color 150ms ease; }
 a:hover { color: var(--brand); text-decoration-color: currentColor; }
@@ -52,8 +49,11 @@ a:active { color: var(--brand); }
   .hero { padding: var(--space-12) 0; }
   .wordmark { font-size: 30px; }
   .architecture { margin-top: var(--space-8); }
-  .diagram-text { font-size: 16px; }
-  .diagram-wordmark { font-size: 30px; }
+  h1 { font-size: clamp(28px, 8.5cqi, 46px); white-space: normal; }
+  .headline-tail { display: block; }
+  .diagram-label { font-size: 19px; }
+  .diagram-text { font-size: 23px; }
+  .site-footer { flex-wrap: wrap; gap: 8px; }
 }
 
 .login { display: inline-flex; align-items: center; justify-content: center; font: inherit; font-size: 13px; font-weight: 500; line-height: 20px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 7px 14px; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
