@@ -1,4 +1,5 @@
 import {AccountLedger} from "../src/account-ledger";
+import {executeChat} from "../src/execute-chat";
 export {AccountLedger};
 interface Env {LEDGER:DurableObjectNamespace<AccountLedger>}
 function check(ok:boolean,message:string){if(!ok)throw new Error(message);}
@@ -31,6 +32,15 @@ export default {async fetch(_request:Request,env:Env){
  await rejects(()=>ledger.reserve("b4","b",51));
  const end=await ledger.balance();
  check(end.balance===300&&end.held===0&&end.available===300,"final balance mismatch");
- return Response.json({passed:true,concurrentRequests:20,accepted:10});
+ await ledger.setBudget("chat",null);
+ const records=new Map<string,unknown>();
+ const result=await executeChat({id:"chat1",keyId:"chat",maximum:100,retail:{input:1000000,output:2000000,cacheRead:null,cacheWrite:null},procurement:{input:1000000,output:1000000,cacheRead:null,cacheWrite:null},base:"https://mock.example/v1",allowedHosts:["mock.example"],secret:"test",upstreamModel:"mock",publicModel:"public",body:{messages:[]}},ledger,{
+ async claim(p){if(records.has(p.id))return false;records.set(p.id,p);return true;},
+ async recordUsage(id,u,retail,cost){check(retail===30&&cost===20,"wrong margin");records.set(id,{u,retail,cost});},
+ async settled(id){check(records.has(id),"missing record");},
+ async reconcile(){throw new Error("unexpected reconciliation");}
+ },async()=>Response.json({choices:[],usage:{prompt_tokens:10,completion_tokens:10}}));
+ check(result.model==="public"&&(await ledger.balance()).balance===270,"chat settlement mismatch");
+ return Response.json({passed:true,concurrentRequests:20,accepted:10,chatSettlement:true});
  }catch(e){return new Response(String(e),{status:500});}
 }};
