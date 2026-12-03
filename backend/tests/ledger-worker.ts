@@ -5,6 +5,7 @@ import {eligibleRoutes} from "../src/routing";
 import {gateway,apiError} from "../src/gateway";
 import {chatInput} from "../src/chat-input";
 import {digest,randomToken} from "../src/auth";
+import {recoverRecordedCharge,projectLedger} from "../src/recovery";
 export {AccountLedger};
 interface Env {DB:D1Database;LEDGER:DurableObjectNamespace<AccountLedger>}
 function check(ok:boolean,message:string){if(!ok)throw new Error(message);}
@@ -89,6 +90,19 @@ export default {async fetch(_request:Request,env:Env){
  check((await api(request(token,{...valid,model:"unavailable"}))).status===404,"unavailable model accepted");
  check((await api(request(token,valid))).status===200,"chat API failed");
  check(calls===2&&(await account.balance()).balance===940,"API settlement mismatch");
- return Response.json({passed:true,concurrentRequests:20,accepted:10,chatSettlement:true,d1Journal:true,authenticatedApi:true});
+ const recoveryId=crypto.randomUUID();
+ const recoveryPlan={...plan,id:recoveryId};
+ check(await journal.claim(recoveryPlan),"recovery claim failed");
+ await account.reserve(recoveryId,id,100);
+ await journal.recordUsage(recoveryId,{input:10,output:10,cacheRead:0,cacheWrite:0},30,20);
+ await journal.reconcile(recoveryId);
+ check(await recoverRecordedCharge(db,id,recoveryId,account),"recovery failed");
+ check(await recoverRecordedCharge(db,id,recoveryId,account),"recovery replay failed");
+ check((await account.balance()).balance===910,"recovery double charge");
+ check(await projectLedger(db,id,account)===4,"outbox projection count");
+ check(await projectLedger(db,id,account)===0,"outbox not acknowledged");
+ const total=await db.prepare("SELECT SUM(delta_micro) AS total FROM ledger_events WHERE account_id=?").bind(id).first();
+ check(total?.total===910,"ledger projection mismatch");
+ return Response.json({passed:true,concurrentRequests:20,accepted:10,chatSettlement:true,d1Journal:true,authenticatedApi:true,recovery:true});
  }catch(e){return new Response(String(e),{status:500});}
 }};
