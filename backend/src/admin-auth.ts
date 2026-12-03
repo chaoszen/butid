@@ -1,8 +1,8 @@
 type Config={ACCESS_ISSUER?:string;ACCESS_AUD?:string;ADMIN_EMAILS?:string};
 function decode(s:string){return Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));}
 function json(s:string){return JSON.parse(new TextDecoder().decode(decode(s)));}
-export async function adminIdentity(request:Request,env:Config):Promise<string|null>{
- const deny=(reason:string)=>{console.warn("admin_auth_denied",reason);return null;};
+export async function adminIdentity(request:Request,env:Config):Promise<{email:string}|{reason:string}>{
+ const deny=(reason:string)=>{console.warn("admin_auth_denied",reason);return {reason};};
  try{
  const issuer=env.ACCESS_ISSUER,aud=env.ACCESS_AUD;
  if(!issuer||!aud||!/^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/.test(issuer))return deny("issuer_or_audience_configuration");
@@ -18,6 +18,6 @@ export async function adminIdentity(request:Request,env:Config):Promise<string|n
  const keys=await response.json() as {keys:(JsonWebKey&{kid:string})[]};
  const jwk=keys.keys.find(k=>k.kid===header.kid&&k.kty==="RSA");if(!jwk)return deny("signing_key_not_found");
  const key=await crypto.subtle.importKey("jwk",jwk,{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["verify"]);
- return await crypto.subtle.verify("RSASSA-PKCS1-v1_5",key,decode(s),new TextEncoder().encode(h+"."+p))?email:deny("invalid_signature");
+ return await crypto.subtle.verify("RSASSA-PKCS1-v1_5",key,decode(s),new TextEncoder().encode(h+"."+p))?{email}:deny("invalid_signature");
  }catch{return deny("verification_exception");}
 }
