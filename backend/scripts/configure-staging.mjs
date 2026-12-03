@@ -1,0 +1,11 @@
+import {readFileSync,writeFileSync} from "node:fs";
+const id=process.argv[2];
+if(!id||! /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)||id.startsWith("00000000-"))throw new Error("Supply the real staging D1 database UUID");
+const config=JSON.parse(readFileSync("wrangler.jsonc","utf8"));
+if(config.name!=="butid-gateway-staging")throw new Error("Unexpected worker name");
+config.d1_databases=[{binding:"DB",database_name:"butid-staging",database_id:id,migrations_dir:"migrations"}];
+config.durable_objects={bindings:[{name:"LEDGER",class_name:"AccountLedger"}]};
+config.migrations=[{tag:"v1",new_sqlite_classes:["AccountLedger"]}];
+config.workers_dev=false;config.preview_urls=false;
+writeFileSync("wrangler.staging.generated.jsonc",JSON.stringify(config,null,2)+"\n");
+console.log("Staging configuration generated; no remote resources changed.");
