@@ -8,7 +8,7 @@ export async function admin(request:Request,env:Env){
  const identity=await adminIdentity(request,env);
  if("reason" in identity){
  const reason=identity.reason;
- const configuration=reason==="issuer_or_audience_configuration";
+ const configuration=reason.startsWith("configuration_");
  const unavailable=configuration||["jwks_fetch_failed","signing_key_not_found","verification_exception"].includes(reason);
  const denied=reason==="admin_email_not_allowed";
  const status=unavailable?503:denied?403:401;
