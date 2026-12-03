@@ -1,5 +1,8 @@
 {
   "keep_vars": true,
+  "vars": {
+    "ACCESS_ISSUER": "https://flamehold.cloudflareaccess.com"
+  },
   "name": "butid-gateway-staging",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-03",
