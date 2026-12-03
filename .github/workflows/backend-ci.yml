@@ -39,3 +39,9 @@ jobs:
         env:
           CI: 'true'
           WRANGLER_SEND_METRICS: 'false'
+
+      - name: Ledger runtime integration
+        run: node tests/ledger-runtime.mjs
+        env:
+          CI: 'true'
+          WRANGLER_SEND_METRICS: 'false'
