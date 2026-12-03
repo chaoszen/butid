@@ -11,7 +11,7 @@ export default {
  },
  async fetch(request:Request,env:Env):Promise<Response>{
   const url=new URL(request.url);
-  if(url.hostname==="admin.butid.com"){try{return await admin(request,env);}catch{return apiError(500,"Admin unavailable","server_error");}}
+  if(url.hostname==="adm.butid.com"){try{return await admin(request,env);}catch{return apiError(500,"Admin unavailable","server_error");}}
   if(request.method==="GET"&&url.pathname==="/health")return Response.json({status:"ok",service:"butid-gateway",ready:false,databaseBound:!!env.DB});
   if(!env.DB)return apiError(503,"Gateway is not configured","service_unavailable");
   try{return await gateway(request,env.DB);}catch{return apiError(500,"Internal error","server_error");}
