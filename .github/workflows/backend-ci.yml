@@ -1,0 +1,41 @@
+name: Backend CI
+on:
+  push:
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend-ci.yml'
+  pull_request:
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Type check
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm test
+      - name: Apply local D1 migrations
+        run: npm run db:local
+        env:
+          CI: 'true'
+          WRANGLER_SEND_METRICS: 'false'
+      - name: Check migration idempotency
+        run: npm run db:local
+        env:
+          CI: 'true'
+          WRANGLER_SEND_METRICS: 'false'
