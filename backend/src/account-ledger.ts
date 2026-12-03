@@ -13,6 +13,12 @@ export class AccountLedger extends DurableObject {
     const e:Event={id:crypto.randomUUID(),sequence:s.sequence,kind,delta,reference,createdAt:Date.now()};
     await tx.put("outbox:"+String(s.sequence).padStart(16,"0"),e);
   }
+  async reservation(id:string){return await this.ctx.storage.get<Reservation>("reservation:"+id)??null;}
+  async outbox(limit=100){if(!Number.isInteger(limit)||limit<1||limit>100)throw new Error("invalid limit");return Array.from((await this.ctx.storage.list<Event>({prefix:"outbox:",limit})).values());}
+  async acknowledge(sequence:number,eventId:string){
+    amount(sequence);const key="outbox:"+String(sequence).padStart(16,"0");
+    await this.ctx.storage.transaction(async tx=>{const event=await tx.get<Event>(key);if(!event)return;if(event.id!==eventId)throw new Error("outbox conflict");await tx.delete(key);});
+  }
   async balance(){const s=await this.ctx.storage.get<State>("state")??{balance:0,held:0,sequence:0};return {...s,available:s.balance-s.held};}
   // Trusted internal callers only; payment verification is outside this class.
   async credit(reference:string,value:number){
