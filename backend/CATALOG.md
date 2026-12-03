@@ -1,0 +1,5 @@
+# Catalog and routing foundation
+
+Internal helpers only; no HTTP endpoints exposed. Configure provider, channel (one upstream key/group), model, public group, group-model link, route and both price versions. New resources are disabled by default; enable only after validation. Prices are scheduled in future Unix milliseconds, integer micro-USD per million tokens; NULL cache rates mean unsupported, not zero. Lower priority number wins, ties by route ID. Eligibility requires every resource enabled and both effective price versions. Public projection excludes upstream secrets and cost. No cross-group fallback.
+
+Initial credential references use Worker Secrets named UPSTREAM_*. Actual secret resolution, approved hostname allowlist, redirect rejection, upstream validation and encrypted dynamic credentials remain future work. Do not expose catalog mutations until admin JWT verification, authorization, audit and request validation are wired. No real supplier or pricing seeded. Queries cap results at 100; pagination and private group entitlements pending. No health weighting or retries yet. No D1 runtime tests or deployment performed.
