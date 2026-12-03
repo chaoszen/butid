@@ -18,5 +18,13 @@
         "AccountLedger"
       ]
     }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "butid-ledger-test",
+      "database_id": "00000000-0000-4000-8000-000000000002",
+      "migrations_dir": "migrations"
+    }
   ]
 }
