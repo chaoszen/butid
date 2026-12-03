@@ -1,7 +1,9 @@
 import {AccountLedger} from "../src/account-ledger";
 import {executeChat} from "../src/execute-chat";
+import {RequestJournal} from "../src/request-journal";
+import {eligibleRoutes} from "../src/routing";
 export {AccountLedger};
-interface Env {LEDGER:DurableObjectNamespace<AccountLedger>}
+interface Env {DB:D1Database;LEDGER:DurableObjectNamespace<AccountLedger>}
 function check(ok:boolean,message:string){if(!ok)throw new Error(message);}
 async function rejects(fn:()=>Promise<unknown>){try{await fn();}catch{return;}throw new Error("expected rejection");}
 export default {async fetch(_request:Request,env:Env){
@@ -41,6 +43,33 @@ export default {async fetch(_request:Request,env:Env){
  async reconcile(){throw new Error("unexpected reconciliation");}
  },async()=>Response.json({choices:[],usage:{prompt_tokens:10,completion_tokens:10}}));
  check(result.model==="public"&&(await ledger.balance()).balance===270,"chat settlement mismatch");
- return Response.json({passed:true,concurrentRequests:20,accepted:10,chatSettlement:true});
+ const id=crypto.randomUUID(), db=env.DB;
+ const insert=(sql:string,...args:unknown[])=>db.prepare(sql).bind(...args);
+ await db.batch([
+ insert("INSERT INTO accounts(id,email,created_at) VALUES(?,?,0)",id,id+"@example.test"),
+ insert("INSERT INTO groups(id,name,enabled) VALUES(?,?,1)",id,id),
+ insert("INSERT INTO models(id,name,enabled) VALUES(?,?,1)",id,id),
+ insert("INSERT INTO group_models VALUES(?,?,1)",id,id),
+ insert("INSERT INTO api_keys(id,account_id,group_id,name,digest,prefix,created_at) VALUES(?,?,?,?,?,?,0)",id,id,id,"test",id,"bt_test"),
+ insert("INSERT INTO providers(id,name,enabled) VALUES(?,?,1)",id,id),
+ insert("INSERT INTO channels(id,provider_id,name,base_url,credential_ref,enabled) VALUES(?,?,?,?,?,1)",id,id,"mock","https://mock.example/v1","UPSTREAM_TEST"),
+ insert("INSERT INTO routes(id,group_id,model_id,channel_id,upstream_model,enabled) VALUES(?,?,?,?,?,1)",id,id,id,id,"mock"),
+ insert("INSERT INTO retail_prices(id,group_id,model_id,effective_at,input_micro,output_micro) VALUES(?,?,?,0,1000000,2000000)",id,id,id),
+ insert("INSERT INTO procurement_prices(id,route_id,effective_at,input_micro,output_micro) VALUES(?,?,0,1000000,1000000)",id,id)
+ ]);
+ const routes=await eligibleRoutes(db,id,id);
+ check(routes.length===1&&routes[0].route_id===id,"route lookup failed");
+ const account=env.LEDGER.get(env.LEDGER.idFromName(id));
+ await account.credit("initial",1000);await account.setBudget(id,null);
+ const journal=new RequestJournal(db,id,id,id,id);
+ const plan={id,keyId:id,maximum:100,retail:{input:1000000,output:2000000,cacheRead:null,cacheWrite:null},procurement:{input:1000000,output:1000000,cacheRead:null,cacheWrite:null},base:"https://mock.example/v1",allowedHosts:["mock.example"],secret:"test",upstreamModel:"mock",publicModel:id,body:{messages:[]}};
+ let calls=0;
+ const send=async()=>{calls++;return Response.json({choices:[],usage:{prompt_tokens:10,completion_tokens:10}});};
+ await executeChat(plan,account,journal,send);
+ await rejects(()=>executeChat(plan,account,journal,send));
+ const row=await db.prepare("SELECT status,charge_micro,cost_micro,maximum_micro FROM requests WHERE id=?").bind(id).first();
+ check(row?.status==="settled"&&row.charge_micro===30&&row.cost_micro===20&&row.maximum_micro===100,"D1 journal mismatch");
+ check(calls===1&&(await account.balance()).balance===970,"duplicate dispatch or balance mismatch");
+ return Response.json({passed:true,concurrentRequests:20,accepted:10,chatSettlement:true,d1Journal:true});
  }catch(e){return new Response(String(e),{status:500});}
 }};
