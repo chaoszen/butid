@@ -1,4 +1,5 @@
 {
+  "keep_vars": true,
   "name": "butid-gateway-staging",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-03",
