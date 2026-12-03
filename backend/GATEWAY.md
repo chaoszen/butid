@@ -1,0 +1,5 @@
+# Gateway integration foundation
+
+Authenticated GET /v1/models is implemented in the internal gateway handler. POST /v1/chat/completions remains deliberately disabled. The upstream adapter supports allowlisted HTTPS OpenAI-compatible base URLs (including /v1), explicit bearer credentials, model alias mapping, SSE usage request, no redirects and a 120-second timeout. SSE parser extracts final usage without buffering the entire response; only inclusive OpenAI prompt token accounting is supported. Validate New API actual usage semantics before enabling.
+
+Remaining blockers: bind D1 and AccountLedger, verified conservative input/output bounds per model, atomic dispatch claim, durable request snapshot and reconciliation, queue delivery, safe streaming integration with client cancellation, bounded nonstream parsing, sanitize upstream responses and model aliases, rate limits, mock and live tests. No automatic retries. No real upstream requests performed. Do not expose chat before these gates pass. The existing website and Worker entry remain unchanged.
