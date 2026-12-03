@@ -2,6 +2,9 @@ import {AccountLedger} from "../src/account-ledger";
 import {executeChat} from "../src/execute-chat";
 import {RequestJournal} from "../src/request-journal";
 import {eligibleRoutes} from "../src/routing";
+import {gateway,apiError} from "../src/gateway";
+import {chatInput} from "../src/chat-input";
+import {digest,randomToken} from "../src/auth";
 export {AccountLedger};
 interface Env {DB:D1Database;LEDGER:DurableObjectNamespace<AccountLedger>}
 function check(ok:boolean,message:string){if(!ok)throw new Error(message);}
@@ -43,14 +46,14 @@ export default {async fetch(_request:Request,env:Env){
  async reconcile(){throw new Error("unexpected reconciliation");}
  },async()=>Response.json({choices:[],usage:{prompt_tokens:10,completion_tokens:10}}));
  check(result.model==="public"&&(await ledger.balance()).balance===270,"chat settlement mismatch");
- const id=crypto.randomUUID(), db=env.DB;
+ const id=crypto.randomUUID(), db=env.DB, token=randomToken("bt_");
  const insert=(sql:string,...args:unknown[])=>db.prepare(sql).bind(...args);
  await db.batch([
  insert("INSERT INTO accounts(id,email,created_at) VALUES(?,?,0)",id,id+"@example.test"),
  insert("INSERT INTO groups(id,name,enabled) VALUES(?,?,1)",id,id),
  insert("INSERT INTO models(id,name,enabled) VALUES(?,?,1)",id,id),
  insert("INSERT INTO group_models VALUES(?,?,1)",id,id),
- insert("INSERT INTO api_keys(id,account_id,group_id,name,digest,prefix,created_at) VALUES(?,?,?,?,?,?,0)",id,id,id,"test",id,"bt_test"),
+ insert("INSERT INTO api_keys(id,account_id,group_id,name,digest,prefix,created_at) VALUES(?,?,?,?,?,?,0)",id,id,id,"test",await digest(token),"bt_test"),
  insert("INSERT INTO providers(id,name,enabled) VALUES(?,?,1)",id,id),
  insert("INSERT INTO channels(id,provider_id,name,base_url,credential_ref,enabled) VALUES(?,?,?,?,?,1)",id,id,"mock","https://mock.example/v1","UPSTREAM_TEST"),
  insert("INSERT INTO routes(id,group_id,model_id,channel_id,upstream_model,enabled) VALUES(?,?,?,?,?,1)",id,id,id,id,"mock"),
@@ -70,6 +73,22 @@ export default {async fetch(_request:Request,env:Env){
  const row=await db.prepare("SELECT status,charge_micro,cost_micro,maximum_micro FROM requests WHERE id=?").bind(id).first();
  check(row?.status==="settled"&&row.charge_micro===30&&row.cost_micro===20&&row.maximum_micro===100,"D1 journal mismatch");
  check(calls===1&&(await account.balance()).balance===970,"duplicate dispatch or balance mismatch");
- return Response.json({passed:true,concurrentRequests:20,accepted:10,chatSettlement:true,d1Journal:true});
+ const api=async(req:Request)=>gateway(req,db,async(request,key)=>{
+ let body;try{body=await chatInput(request);}catch{return apiError(400,"Invalid chat request");}
+ const routes=await eligibleRoutes(db,key.group_id,body.model);
+ if(!routes.length)return apiError(404,"Model unavailable");
+ // Test-only fixed mock usage bound; never use this for real upstreams.
+ const r=routes[0], requestId=crypto.randomUUID();
+ const result=await executeChat({...plan,id:requestId,keyId:key.id,body},account,new RequestJournal(db,key.account_id,String(r.route_id),String(r.retail_price_id),String(r.procurement_price_id)),send);
+ return Response.json(result);
+ });
+ const request=(auth:string,body:unknown)=>new Request("https://local.test/v1/chat/completions",{method:"POST",headers:{Authorization:"Bearer "+auth,"Content-Type":"application/json"},body:JSON.stringify(body)});
+ const valid={model:id,messages:[{role:"user",content:"test"}],max_tokens:10};
+ check((await api(request("invalid",valid))).status===401,"invalid key accepted");
+ check((await api(request(token,{...valid,stream:true}))).status===400,"invalid stream accepted");
+ check((await api(request(token,{...valid,model:"unavailable"}))).status===404,"unavailable model accepted");
+ check((await api(request(token,valid))).status===200,"chat API failed");
+ check(calls===2&&(await account.balance()).balance===940,"API settlement mismatch");
+ return Response.json({passed:true,concurrentRequests:20,accepted:10,chatSettlement:true,d1Journal:true,authenticatedApi:true});
  }catch(e){return new Response(String(e),{status:500});}
 }};
