@@ -6,5 +6,29 @@
   "preview_urls": false,
   "observability": {
     "enabled": true
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "butid-staging",
+      "database_id": "fd9f4cc3-46a9-4c28-93d3-a66256b303e3",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "LEDGER",
+        "class_name": "AccountLedger"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "AccountLedger"
+      ]
+    }
+  ]
 }
