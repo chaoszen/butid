@@ -1,0 +1,17 @@
+{
+  "name": "butid-backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --config wrangler.local.jsonc",
+    "db:local": "wrangler d1 migrations apply DB --local --config wrangler.local.jsonc",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0",
+    "@cloudflare/workers-types": "^4.20251201.0",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.0"
+  }
+}
